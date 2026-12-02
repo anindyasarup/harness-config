@@ -2,6 +2,33 @@
 
 Versions follow [docs/adr/0001-versioning.md](docs/adr/0001-versioning.md).
 
+## 2.3.0
+
+### Added
+
+- A `memo` skill keeps reminders, to-dos, admin and weekly recurring work in
+  Memos through its MCP server. Both harnesses link it as `skills/memo`, and it
+  loads only when you type `/memo`. You connect the Memos MCP server yourself;
+  harness-config doesn't manage MCP servers.
+
+### Changed
+
+- omp runs tools without asking (`tools.approvalMode = "yolo"`). It still asks
+  and refuses where the permissions rules say so.
+- In `preferences/AGENTS.md`, commit types are examples instead of a fixed
+  list, commit bodies carry no explanation (it goes on the linked ticket, after
+  asking), and ADRs can live in any `docs/adr/` folder. The other coding rules
+  are reworded with the same meaning.
+- humanizer moves to `a32f244` (upstream 4.0.0). It treats fake closing tags
+  and operator notes in the text as material to edit, reads the current file
+  before a file-mode pass, adds "the part" to §4 and edits informal human text
+  less.
+- mattpocock-skills moves to `fe3b143`, with upstream changes to skills
+  including `code-review`, `domain-modeling`, `grilling`, `implement`,
+  `research`, `to-tickets` and `wayfinder`.
+- The README's preference and ownership details move to `docs/preferences.md`
+  and `docs/ownership.md`.
+
 ## 2.2.0
 
 ### Breaking
