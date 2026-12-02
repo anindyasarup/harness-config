@@ -1,4 +1,4 @@
 {
   defaultThinkingLevel = "medium";
-  tools.approvalMode = "always-ask";
+  tools.approvalMode = "yolo";
 }

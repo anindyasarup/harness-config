@@ -36,7 +36,7 @@ def test_creates_its_config_with_its_settings(clean_home, activate, in_container
 
     assert read_settings(in_container) == {
         "defaultThinkingLevel": "medium",
-        "tools": {"approvalMode": "always-ask", "approval": {"eval": "prompt"}},
+        "tools": {"approvalMode": "yolo", "approval": {"eval": "prompt"}},
     }
 
 
@@ -48,7 +48,7 @@ def test_sets_its_settings_and_keeps_the_rest(clean_home, activate, in_container
     seed(
         in_container=in_container,
         path=CONFIG,
-        text="theme: dark\ndefaultThinkingLevel: high\ntools:\n  approvalMode: yolo\n  bash: [ls]\n",
+        text="theme: dark\ndefaultThinkingLevel: high\ntools:\n  approvalMode: always-ask\n  bash: [ls]\n",
     )
 
     activate("omp")
@@ -57,7 +57,7 @@ def test_sets_its_settings_and_keeps_the_rest(clean_home, activate, in_container
     assert read_settings(in_container) == {
         "theme": "dark",
         "defaultThinkingLevel": "medium",
-        "tools": {"approvalMode": "always-ask", "approval": {"eval": "prompt"}, "bash": ["ls"]},
+        "tools": {"approvalMode": "yolo", "approval": {"eval": "prompt"}, "bash": ["ls"]},
     }
 
 
@@ -86,7 +86,7 @@ def test_removes_recorded_keys_it_no_longer_sets(clean_home, activate, in_contai
     assert read_settings(in_container) == {
         "theme": "dark",
         "defaultThinkingLevel": "medium",
-        "tools": {"approvalMode": "always-ask", "approval": {"edit": "ask", "eval": "prompt"}},
+        "tools": {"approvalMode": "yolo", "approval": {"edit": "ask", "eval": "prompt"}},
     }
 
 
@@ -98,7 +98,7 @@ def test_first_activation_removes_nothing_and_records_its_keys(clean_home, activ
     assert read_settings(in_container) == {
         "modelRoles": {"default": "x/y"},
         "defaultThinkingLevel": "medium",
-        "tools": {"approvalMode": "always-ask", "approval": {"eval": "prompt"}},
+        "tools": {"approvalMode": "yolo", "approval": {"eval": "prompt"}},
     }
     assert json.loads(in_container("cat", RECORD).stdout) == [
         ["bash", "patterns"],
@@ -134,7 +134,7 @@ def test_uses_the_agent_folder_variable_when_set(clean_home, activate, in_contai
 
     assert read_settings(in_container, "/root/omp-agent/config.yml") == {
         "defaultThinkingLevel": "medium",
-        "tools": {"approvalMode": "always-ask", "approval": {"eval": "prompt"}},
+        "tools": {"approvalMode": "yolo", "approval": {"eval": "prompt"}},
     }
     assert in_container("ls", "/root/.omp").returncode != 0
 
@@ -158,7 +158,7 @@ def test_omp_reports_its_settings(clean_home, activate, in_container):
         return json.loads(in_container("omp", "config", "get", key, "--json").stdout)["value"]
 
     assert setting("defaultThinkingLevel") == "medium"
-    assert setting("tools.approvalMode") == "always-ask"
+    assert setting("tools.approvalMode") == "yolo"
     assert setting("modelRoles") == {}
 
 

@@ -120,8 +120,8 @@ copy and both harnesses keep their own default keys.
   the keys from `claude-code/global-config.nix` are merged into
   `.claude.json`.
 - omp: the settings from `omp/settings.nix` are merged into omp's
-  `config.yml`: omp thinks at `medium` effort and asks before acting
-  (`always-ask`), like claude-code.
+  `config.yml`: omp thinks at `medium` effort and runs tools without asking
+  (`yolo`). It still asks and refuses where the permissions rules say so.
 
 ### omp model
 
