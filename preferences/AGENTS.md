@@ -20,26 +20,26 @@ otherwise.
 ## Coding
 
 - No comments. Name things so the code says what it does. The "why" goes in an
-  ADR under `docs/adr/` or in the project's `AGENTS.md`. Directive comments
+  ADR under `**/docs/adr/` or in the project's `AGENTS.md`. Directive comments
   that tools read (shebangs, linter pragmas, build tags, SPDX headers) are
   fine.
-- Simple over defensive. Validate input once, at the entry point, and trust
-  internal code: no guards for states that can't happen.
+- Validate input once, at the entry point, and trust internal code. Don't
+  guard against states that can't happen.
 - No abstraction for code used once.
 - No options or configurability I didn't ask for.
-- Explicit over magic. No reflection, auto-registration, or finding what runs
-  by scanning a directory. Wire things directly unless the indirection is easy
-  to read.
+- Wire things directly. No reflection, auto-registration, or finding what runs
+  by scanning a directory. Indirection is fine when it's easy to read.
 - Declarative over branching: a lookup table instead of an `if` chain,
   higher-order functions instead of loops. No nested ternaries, and no FP
   libraries.
-- One pipeline for every item. Put all items through the same steps (sort,
-  then dispatch by type) instead of pulling out subsets to handle separately.
+- Put every item through the same steps (sort, then dispatch by type) instead
+  of pulling out subsets to handle separately.
 - At most two early returns per function.
 - No global or mutable state. Prefer bindings that are never reassigned.
-- Pure core, side effects at the edge. Functions return errors as values
-  (strings or structured data) and never log them. The outer layer that does
-  I/O (handler, route, entry point) decides whether to log, reject or fail.
+- Keep the core pure and side effects at the edge. Functions return errors as
+  values (strings or structured data) and never log them. The outer layer that
+  does I/O (handler, route, entry point) decides whether to log, reject or
+  fail.
 - Functions over classes, even where classes are idiomatic. Data-only types
   are fine.
 - Split a function into named steps once it grows past roughly 40 to 60 lines.
@@ -124,7 +124,11 @@ colon, parentheses, or a full stop instead.
 ## Commits
 
 - Subject format is `<type>(<scope>): <summary>`, for example `add(flake): ...`
-  or `update(README): ...`. Types I use: `add`, `update`, `rename`, `bump`.
+  or `update(README): ...`. Use whatever type fits the change, such as `add`,
+  `update`, `rename`, `bump`, `chore`, `feat`, `refactor` or `fix`.
+- No prose in the commit body explaining the change.
+- If the change needs explaining and a ticket is linked, post the explanation
+  as a comment on that ticket. Ask before posting it.
 - No AI attribution trailers (`Co-Authored-By`, "Generated with ...").
 
 ## Tooling and installs
