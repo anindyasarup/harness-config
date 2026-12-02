@@ -19,6 +19,15 @@ def test_claude_code_loads_every_linked_skill(activate, in_container, claude):
     assert len(loaded) == len(linked), sorted(set(linked) - set(loaded))
 
 
+def test_claude_code_offers_memo_as_a_slash_command(activate, claude):
+    activate("with-claude-code")
+
+    session = claude("-p", "--output-format", "stream-json", "--verbose", "hi")
+    init = json.loads(session.stdout.splitlines()[0])
+
+    assert "memo" in init["slash_commands"], init["slash_commands"]
+
+
 def test_claude_code_loads_agents_md_as_claude_md(activate, in_container, claude):
     activate("with-claude-code")
 

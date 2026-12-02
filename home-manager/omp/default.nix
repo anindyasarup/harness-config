@@ -31,7 +31,7 @@ in
     skills = lib.mkOption {
       type = lib.types.attrsOf lib.types.path;
       default = import ../lib/skills.nix { inherit lib humanizer mattpocock-skills; };
-      defaultText = lib.literalExpression "{ humanizer = <github:blader/humanizer>; } // <the skills in github:mattpocock/skills's Claude Code plugin>";
+      defaultText = lib.literalExpression "{ humanizer = <github:blader/humanizer>; memo = <harness-config's preferences/skills/memo>; } // <the skills in github:mattpocock/skills's Claude Code plugin>";
       description = "Skill directories, each linked as skills/<name>. omp skips a skill whose SKILL.md has no description.";
     };
 

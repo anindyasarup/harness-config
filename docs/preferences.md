@@ -25,10 +25,11 @@ lists what activation replaces or deletes in each harness's folder.
 
 ## Skills
 
-The default skills come from two third-party inputs, `humanizer` and
-`mattpocock-skills`, at the revisions in this repo's `flake.lock`. To pin or
-swap either one without forking, I override it in the flake that builds my
-machines, and the change reaches both harnesses:
+The default skills are `memo` from `preferences/skills`, plus two third-party
+inputs, `humanizer` and `mattpocock-skills`, at the revisions in this repo's
+`flake.lock`. `memo` is user-invoked: it loads only when I type `/memo`. To
+pin or swap either third-party input without forking, I override it in the
+flake that builds my machines, and the change reaches both harnesses:
 
 ```nix
 inputs.harness-config.inputs.humanizer.url = "github:blader/humanizer/<rev>";

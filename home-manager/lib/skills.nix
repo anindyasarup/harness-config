@@ -8,6 +8,7 @@ let
 in
 {
   inherit humanizer;
+  memo = ../../preferences/skills/memo;
 }
 // lib.listToAttrs (
   map (
