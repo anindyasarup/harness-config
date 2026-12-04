@@ -17,10 +17,14 @@ paths:
 - Pass an object when a function receives dependencies or context (`log`,
   `lookup`, `config`, injected functions), or several values with no natural
   order. Factories always take an object.
+- Take an object when any argument is optional.
 - Destructure in the signature, mirroring the source's shape:
   `({ lookup: { latitude, longitude }, timezone })`.
 - Use positional arguments for small data-in/data-out helpers where the order
   reads naturally: `shiftBy(decimal, quantity)`.
+- Reach for built-ins (destructuring, array methods, `Object.fromEntries`)
+  over utility-library helpers such as `radash` or `lodash`, even where the
+  codebase already imports them.
 
 ## Naming
 

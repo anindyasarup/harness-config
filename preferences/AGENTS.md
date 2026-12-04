@@ -14,8 +14,12 @@ otherwise.
 - Remove imports, variables and functions that your own change made unused.
   Leave dead code that was already there, and mention it.
 - Work on the branch I name.
-- Don't commit until I've reviewed the changes.
+- I make every commit. When a skill or workflow says to commit, stage the
+  work and give me the `git commit` commands instead. For work that spans
+  several commits, stage the first and leave the rest unstaged.
 - If a command is denied, give me the command to run. Don't work around it.
+- When I share an idea or opinion, give your view on it and wait for my
+  reply before acting on it.
 
 ## Coding
 
@@ -36,6 +40,7 @@ otherwise.
   of pulling out subsets to handle separately.
 - At most two early returns per function.
 - No global or mutable state. Prefer bindings that are never reassigned.
+- Keep a value inside the only function that uses it.
 - Keep the core pure and side effects at the edge. Functions return errors as
   values (strings or structured data) and never log them. The outer layer that
   does I/O (handler, route, entry point) decides whether to log, reject or
