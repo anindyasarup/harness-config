@@ -2,6 +2,26 @@
 
 Versions follow [docs/adr/0001-versioning.md](docs/adr/0001-versioning.md).
 
+## 2.4.0
+
+### Added
+
+- A `tests` rule covers how a test reads in any language: test names, the
+  `expected`/`actual` shape, inline input and helper layout. It loads for
+  files such as `*.test.*`, `*.spec.*`, `test_*.py`, `*_test.go`, `*Tests.cs`
+  and anything under `test/` or `tests/`.
+
+### Changed
+
+- In `preferences/AGENTS.md`, the agent no longer commits. When a skill says
+  to commit, it stages the work (only the first commit's worth, for a series)
+  and gives you the `git commit` commands. When you share an idea, it gives
+  its view and waits for your reply before acting. A value used by one
+  function stays inside that function.
+- The `javascript` rule takes an object when any argument is optional, and
+  prefers built-ins over `radash` or `lodash` helpers even when the codebase
+  already imports them.
+
 ## 2.3.0
 
 ### Added
