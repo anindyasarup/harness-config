@@ -2,6 +2,16 @@
 
 Versions follow [docs/adr/0001-versioning.md](docs/adr/0001-versioning.md).
 
+## 2.4.1
+
+### Changed
+
+- mattpocock-skills moves to `1429e4d`. `code-review` also reviews
+  uncommitted work, `implement-spec` posts its review reports as comments on
+  the PR, and `improve-codebase-architecture` loads `domain-modeling` before
+  grilling. `setup-matt-pocock-skills` points GitLab repos at `pr` for merge
+  requests and no longer lists the skills that read its config.
+
 ## 2.4.0
 
 ### Added
